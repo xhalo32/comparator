@@ -128,7 +128,7 @@ def safeLakeBuild (target : Lean.Name) : M Unit := do
 
 def safeExport (module : Lean.Name) (decls : Array Lean.Name) : M String := do
   IO.println s!"Exporting {decls} from {module}"
-  let baseArgs := #[module.toString, "--"]
+  let baseArgs := #["--ignore-missing", module.toString, "--"]
   let args := decls.foldl (·.push <| ·.toString) baseArgs
 
   let leanPrefix ← getLeanPrefix
